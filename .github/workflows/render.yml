@@ -38,21 +38,23 @@ jobs:
 
       - name: Apply Stage B source
         run: |
-          echo "=== repo root ==="
-          ls -la
           echo "=== zips present ==="
           ls -la *.zip 2>/dev/null || echo "(none)"
 
           applied=0
           shopt -s nullglob
           for z in *.zip; do
-            if unzip -l "$z" 2>/dev/null | grep -qE '(^| )src/Root\.tsx$'; then
-              echo "applying $z"
-              rm -rf src
-              unzip -o -q "$z" -x ".github/*"
+            rm -rf /tmp/sb && mkdir /tmp/sb
+            unzip -o -q "$z" -d /tmp/sb || continue
+            root=$(find /tmp/sb -name Root.tsx -not -path '*/node_modules/*' | head -1)
+            if [ -n "$root" ]; then
+              echo "applying $z (Root.tsx found at ${root#/tmp/sb/})"
+              rm -rf src && mkdir src
+              cp -r "$(dirname "$root")"/. src/
               applied=1
             else
-              echo "skipping $z (no src/Root.tsx at archive root)"
+              echo "skipping $z (no Root.tsx inside). Contents:"
+              unzip -l "$z" | head -30
             fi
           done
 
@@ -60,16 +62,14 @@ jobs:
             if grep -q "sheetCompositions" src/Root.tsx 2>/dev/null; then
               echo "no zip needed: repo already has Stage B src/"
             else
-              echo "::error::No zip with src/Root.tsx at its root, and repo src/ is still Stage A. Upload stage-b-src-only.zip to the repo root."
-              echo "=== src/Root.tsx head ==="
-              head -20 src/Root.tsx 2>/dev/null || echo "(no src/Root.tsx)"
+              echo "::error::No zip containing Root.tsx, and repo src/ is still Stage A."
               exit 1
             fi
           fi
 
           echo "=== verification ==="
           grep -c "CharacterSheet" src/Root.tsx || { echo "::error::src/Root.tsx does not register sheets"; exit 1; }
-          ls src/sheets src/rig src/characters | head -40
+          ls src/sheets src/rig src/characters 2>&1 | head -40
 
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
@@ -95,15 +95,19 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
+
       - name: Apply Stage B source
         run: |
           applied=0
           shopt -s nullglob
           for z in *.zip; do
-            if unzip -l "$z" 2>/dev/null | grep -qE '(^| )src/Root\.tsx$'; then
-              echo "applying $z"
-              rm -rf src
-              unzip -o -q "$z" -x ".github/*"
+            rm -rf /tmp/sb && mkdir /tmp/sb
+            unzip -o -q "$z" -d /tmp/sb || continue
+            root=$(find /tmp/sb -name Root.tsx -not -path '*/node_modules/*' | head -1)
+            if [ -n "$root" ]; then
+              echo "applying $z (Root.tsx found at ${root#/tmp/sb/})"
+              rm -rf src && mkdir src
+              cp -r "$(dirname "$root")"/. src/
               applied=1
             fi
           done
@@ -112,6 +116,7 @@ jobs:
             ls -la
             exit 1
           fi
+
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: npm install --no-audit --no-fund
@@ -141,15 +146,19 @@ jobs:
         chunk: ${{ fromJSON(needs.plan.outputs.matrix) }}
     steps:
       - uses: actions/checkout@v4
+
       - name: Apply Stage B source
         run: |
           applied=0
           shopt -s nullglob
           for z in *.zip; do
-            if unzip -l "$z" 2>/dev/null | grep -qE '(^| )src/Root\.tsx$'; then
-              echo "applying $z"
-              rm -rf src
-              unzip -o -q "$z" -x ".github/*"
+            rm -rf /tmp/sb && mkdir /tmp/sb
+            unzip -o -q "$z" -d /tmp/sb || continue
+            root=$(find /tmp/sb -name Root.tsx -not -path '*/node_modules/*' | head -1)
+            if [ -n "$root" ]; then
+              echo "applying $z (Root.tsx found at ${root#/tmp/sb/})"
+              rm -rf src && mkdir src
+              cp -r "$(dirname "$root")"/. src/
               applied=1
             fi
           done
@@ -157,6 +166,7 @@ jobs:
             echo "::error::No Stage B zip found in repo root"
             exit 1
           fi
+
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: npm install --no-audit --no-fund
