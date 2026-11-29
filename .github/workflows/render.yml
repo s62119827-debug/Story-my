@@ -34,6 +34,8 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
+      - name: Check files
+        run: ls -la && ls -la src public handoff
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: npm install --no-audit --no-fund
@@ -49,5 +51,12 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
+      - name: Check files
+        run: ls -la && ls -la src public handoff
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
+      - run: npm install --no-audit --no-fund
+      - run: sudo apt-get update && sudo apt-get install -y $APT_LIBS
+      - run: npx remotion browser ensure
+      - run: mkdir -p out
+      - run: npx remotion render Preview30s out/preview.mp4 --codec=h264 --crf=
