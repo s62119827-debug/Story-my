@@ -35,21 +35,56 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
-      - name: Apply Stage B zip (if present)
+
+      - name: Apply Stage B source
         run: |
+          echo "=== repo root ==="
+          ls -la
+          echo "=== zips present ==="
+          ls -la *.zip 2>/dev/null || echo "(none)"
+
+          applied=0
           shopt -s nullglob
-          for z in stage-b*.zip; do
-            echo "applying $z"
-            unzip -o -q "$z" -x ".github/*"
+          for z in *.zip; do
+            if unzip -l "$z" 2>/dev/null | grep -qE '(^| )src/Root\.tsx$'; then
+              echo "applying $z"
+              rm -rf src
+              unzip -o -q "$z" -x ".github/*"
+              applied=1
+            else
+              echo "skipping $z (no src/Root.tsx at archive root)"
+            fi
           done
+
+          if [ "$applied" = 0 ]; then
+            if grep -q "sheetCompositions" src/Root.tsx 2>/dev/null; then
+              echo "no zip needed: repo already has Stage B src/"
+            else
+              echo "::error::No zip with src/Root.tsx at its root, and repo src/ is still Stage A. Upload stage-b-src-only.zip to the repo root."
+              echo "=== src/Root.tsx head ==="
+              head -20 src/Root.tsx 2>/dev/null || echo "(no src/Root.tsx)"
+              exit 1
+            fi
+          fi
+
+          echo "=== verification ==="
+          grep -c "CharacterSheet" src/Root.tsx || { echo "::error::src/Root.tsx does not register sheets"; exit 1; }
+          ls src/sheets src/rig src/characters | head -40
+
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: npm install --no-audit --no-fund
       - run: sudo apt-get update && sudo apt-get install -y $APT_LIBS
       - run: npx remotion browser ensure
+
+      - name: List compositions
+        run: npx remotion compositions src/index.ts
+
       - run: bash scripts/render-sheets.sh
+
       - name: Verify sheets (size, dimensions, brightness)
         run: node scripts/check-sheets.mjs
+
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: sheets, path: out/sheets, retention-days: 14 }
@@ -60,13 +95,23 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
-      - name: Apply Stage B zip (if present)
+      - name: Apply Stage B source
         run: |
+          applied=0
           shopt -s nullglob
-          for z in stage-b*.zip; do
-            echo "applying $z"
-            unzip -o -q "$z" -x ".github/*"
+          for z in *.zip; do
+            if unzip -l "$z" 2>/dev/null | grep -qE '(^| )src/Root\.tsx$'; then
+              echo "applying $z"
+              rm -rf src
+              unzip -o -q "$z" -x ".github/*"
+              applied=1
+            fi
           done
+          if [ "$applied" = 0 ] && ! grep -q "sheetCompositions" src/Root.tsx 2>/dev/null; then
+            echo "::error::No Stage B zip found in repo root"
+            ls -la
+            exit 1
+          fi
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: npm install --no-audit --no-fund
@@ -96,13 +141,22 @@ jobs:
         chunk: ${{ fromJSON(needs.plan.outputs.matrix) }}
     steps:
       - uses: actions/checkout@v4
-      - name: Apply Stage B zip (if present)
+      - name: Apply Stage B source
         run: |
+          applied=0
           shopt -s nullglob
-          for z in stage-b*.zip; do
-            echo "applying $z"
-            unzip -o -q "$z" -x ".github/*"
+          for z in *.zip; do
+            if unzip -l "$z" 2>/dev/null | grep -qE '(^| )src/Root\.tsx$'; then
+              echo "applying $z"
+              rm -rf src
+              unzip -o -q "$z" -x ".github/*"
+              applied=1
+            fi
           done
+          if [ "$applied" = 0 ] && ! grep -q "sheetCompositions" src/Root.tsx 2>/dev/null; then
+            echo "::error::No Stage B zip found in repo root"
+            exit 1
+          fi
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: npm install --no-audit --no-fund
