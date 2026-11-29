@@ -1,0 +1,465 @@
+[
+  {
+    "id": "hero",
+    "name": "The Kid",
+    "role": "hero",
+    "ageVersions": {
+      "kid": {
+        "headRatio": 0.45,
+        "heightUnits": 3,
+        "skin": "#f0c3a0",
+        "hair": { "style": "short", "color": "#241a16" },
+        "outfit": {
+          "top": { "type": "tee", "color": "#d9cbb2" },
+          "bottom": { "type": "shorts", "color": "#3a4a44" },
+          "shoes": "#2a1d18"
+        },
+        "face": { "eyes": "dot-highlight", "cheeks": "rosy", "nose": "none" }
+      },
+      "adult": {
+        "headRatio": 0.15,
+        "heightUnits": 7,
+        "skin": "#e6b48c",
+        "hair": { "style": "short", "color": "#1f1712" },
+        "outfit": {
+          "top": { "type": "coat", "color": "#3a4a44" },
+          "bottom": { "type": "trousers", "color": "#232a2e" },
+          "shoes": "#1a1414"
+        },
+        "face": { "eyes": "almond-iris", "brows": "heavy", "nose": "shaded", "facialHair": "stubble" }
+      }
+    },
+    "signature": { "color": "#2f6f5e", "item": "coat with hidden pocket", "appearsIn": ["kid", "adult"] },
+    "heldItems": ["loaded chip", "ledger", "lucky coin", "fake ID", "postcard", "mop bucket"],
+    "expressions": ["neutral", "happy", "angry", "sad", "shocked", "determined", "deadpan"],
+    "views": ["front", "threeQuarter", "side"],
+    "scale": 1.0,
+    "notes": "Unnamed second-person hero. The hidden pocket is stitched inside the coat and stays visible in close-ups."
+  },
+  {
+    "id": "mother",
+    "name": "Mom",
+    "role": "mother",
+    "ageVersions": {
+      "adult": {
+        "headRatio": 0.16,
+        "heightUnits": 6.6,
+        "skin": "#d9a880",
+        "hair": { "style": "low-bun", "color": "#4a332a" },
+        "outfit": {
+          "top": { "type": "blouse", "color": "#8a5a44" },
+          "bottom": { "type": "skirt", "color": "#3b3230" },
+          "shoes": "#2a201c"
+        },
+        "face": { "eyes": "almond-iris", "brows": "soft", "nose": "shaded", "lines": "warm-laugh-lines" }
+      }
+    },
+    "signature": { "color": "#c9a227", "item": "lucky coin", "appearsIn": ["adult"] },
+    "heldItems": ["ledger", "needle and thread", "coat"],
+    "expressions": ["neutral", "warm-smile", "worried", "sad", "determined"],
+    "views": ["front", "threeQuarter", "side"],
+    "scale": 1.0,
+    "notes": "Coat-check worker. Hums off-key; the same note returns from the laundromat dryer."
+  },
+  {
+    "id": "lila",
+    "name": "Lila",
+    "role": "sister",
+    "ageVersions": {
+      "kid": {
+        "headRatio": 0.45,
+        "heightUnits": 3,
+        "skin": "#eec2a2",
+        "hair": { "style": "twin-braids", "color": "#6b3b22" },
+        "outfit": {
+          "top": { "type": "tee", "color": "#c96a3f" },
+          "bottom": { "type": "shorts", "color": "#4a3a34" },
+          "shoes": "#3a2a22"
+        },
+        "face": { "eyes": "dot-highlight", "cheeks": "rosy", "nose": "none", "freckles": "light" }
+      },
+      "adult": {
+        "headRatio": 0.16,
+        "heightUnits": 6.8,
+        "skin": "#e2b28c",
+        "hair": { "style": "braids-up", "color": "#5a3020" },
+        "outfit": {
+          "top": { "type": "jacket", "color": "#7a4a2e" },
+          "bottom": { "type": "trousers", "color": "#2f2a28" },
+          "shoes": "#241a16"
+        },
+        "face": { "eyes": "almond-iris", "brows": "straight", "nose": "shaded", "freckles": "light" }
+      }
+    },
+    "signature": { "color": "#c96a3f", "item": "coin", "appearsIn": ["kid", "adult"] },
+    "heldItems": ["coin", "ledger", "postcard"],
+    "expressions": ["neutral", "happy", "angry", "sad", "shocked", "determined"],
+    "views": ["front", "threeQuarter", "side"],
+    "scale": 1.0,
+    "notes": "Counts everything out loud. Taps her knee twice on a shift change."
+  },
+  {
+    "id": "benny",
+    "name": "Benny",
+    "role": "best friend",
+    "ageVersions": {
+      "kid": {
+        "headRatio": 0.44,
+        "heightUnits": 3.1,
+        "skin": "#f2cba6",
+        "hair": { "style": "messy", "color": "#8a5a2a" },
+        "outfit": {
+          "top": { "type": "hoodie", "color": "#4a6fa5" },
+          "bottom": { "type": "shorts", "color": "#3a3a44" },
+          "shoes": "#2a2a30"
+        },
+        "face": { "eyes": "dot-highlight", "cheeks": "rosy", "nose": "button", "freckles": "heavy" }
+      },
+      "adult": {
+        "headRatio": 0.16,
+        "heightUnits": 6.9,
+        "skin": "#e8bb92",
+        "hair": { "style": "messy", "color": "#7a4a22" },
+        "outfit": {
+          "top": { "type": "jacket", "color": "#4a6fa5" },
+          "bottom": { "type": "trousers", "color": "#2e3440" },
+          "shoes": "#22262c"
+        },
+        "face": { "eyes": "almond-iris", "brows": "thick", "nose": "button", "facialHair": "stubble", "freckles": "heavy" }
+      }
+    },
+    "signature": { "color": "#4a6fa5", "item": "pair of dice", "appearsIn": ["kid", "adult"] },
+    "heldItems": ["fake ID", "dice", "napkin"],
+    "expressions": ["neutral", "happy", "sneezing", "sad", "shocked", "proud"],
+    "views": ["front", "threeQuarter", "side"],
+    "scale": 1.0,
+    "notes": "Sneezes whenever dice touch felt. Calls it allergies; the dice disagree."
+  },
+  {
+    "id": "eli",
+    "name": "Eli",
+    "role": "betrayer",
+    "ageVersions": {
+      "adult": {
+        "headRatio": 0.15,
+        "heightUnits": 7,
+        "skin": "#e8c9a8",
+        "hair": { "style": "slick-side", "color": "#2a2320" },
+        "outfit": {
+          "top": { "type": "suit", "color": "#4a4a52" },
+          "bottom": { "type": "trousers", "color": "#3a3a42" },
+          "shoes": "#1c1c20"
+        },
+        "face": { "eyes": "narrow", "brows": "thin", "nose": "shaded", "glasses": "wire-round" }
+      }
+    },
+    "signature": { "color": "#7a1f2b", "item": "red tie and wooden ruler", "appearsIn": ["adult"] },
+    "heldItems": ["ruler", "ledger", "pen"],
+    "expressions": ["neutral", "polite-smile", "cold", "nervous", "sad"],
+    "views": ["front", "threeQuarter", "side"],
+    "scale": 1.0,
+    "notes": "The crew accountant. Neat, early, and always measuring something. Says 'Nobody counts twice.'"
+  },
+  {
+    "id": "voss",
+    "name": "Silas Voss",
+    "role": "villain",
+    "ageVersions": {
+      "adult": {
+        "headRatio": 0.14,
+        "heightUnits": 7.2,
+        "skin": "#d9b090",
+        "hair": { "style": "slick-back", "color": "#1a1a1a", "temples": "#8a8a8a" },
+        "outfit": {
+          "top": { "type": "suit", "color": "#14161a" },
+          "bottom": { "type": "trousers", "color": "#101216" },
+          "shoes": "#0a0a0c"
+        },
+        "face": { "eyes": "sharp", "brows": "arched", "nose": "straight", "smile": "cold" }
+      }
+    },
+    "signature": { "color": "#d4af37", "item": "gold dice cufflinks", "appearsIn": ["adult"] },
+    "heldItems": ["gold dice cufflinks", "whiskey glass", "list"],
+    "expressions": ["neutral", "cold-smile", "angry", "amused", "defeated"],
+    "views": ["front", "threeQuarter", "side"],
+    "scale": 1.05,
+    "notes": "Owner of the Glasshouse. Never raises his voice; claps one hand at a time."
+  },
+  {
+    "id": "rhea",
+    "name": "Rhea",
+    "role": "ally",
+    "ageVersions": {
+      "adult": {
+        "headRatio": 0.16,
+        "heightUnits": 6.9,
+        "skin": "#c99a78",
+        "hair": { "style": "tight-ponytail", "color": "#14100e" },
+        "outfit": {
+          "top": { "type": "jacket", "color": "#2b2b33" },
+          "bottom": { "type": "trousers", "color": "#232329" },
+          "shoes": "#14141a"
+        },
+        "face": { "eyes": "unblinking", "brows": "straight", "nose": "shaded", "scar": "left-brow" }
+      }
+    },
+    "signature": { "color": "#b8c0cc", "item": "camera tape", "appearsIn": ["adult"] },
+    "heldItems": ["tape", "door key", "clipboard"],
+    "expressions": ["neutral", "half-smile", "angry", "determined", "amused"],
+    "views": ["front", "threeQuarter", "side"],
+    "scale": 1.0,
+    "notes": "Runs the doors. Never blinks at cameras; the cameras get nervous."
+  },
+  {
+    "id": "janitor",
+    "name": "The Janitor",
+    "role": "extra",
+    "ageVersions": {
+      "adult": {
+        "headRatio": 0.17,
+        "heightUnits": 6.7,
+        "skin": "#c9a07c",
+        "hair": { "style": "flat-cap", "color": "#3a3a3a" },
+        "outfit": {
+          "top": { "type": "coverall", "color": "#4f5d4a" },
+          "bottom": { "type": "coverall", "color": "#4f5d4a" },
+          "shoes": "#2a2620"
+        },
+        "face": { "eyes": "tired", "brows": "heavy", "nose": "broad", "facialHair": "grey-stubble" }
+      }
+    },
+    "signature": { "color": "#6b7a5e", "item": "mop bucket", "appearsIn": ["adult"] },
+    "heldItems": ["mop", "bucket", "key"],
+    "expressions": ["neutral", "knowing-nod", "tired", "amused"],
+    "views": ["front", "threeQuarter", "side"],
+    "scale": 1.0,
+    "notes": "Leaves the service door unlatched at midnight. Has seen worse; has probably been worse."
+  },
+  {
+    "id": "magician",
+    "name": "The Magician",
+    "role": "extra",
+    "ageVersions": {
+      "adult": {
+        "headRatio": 0.15,
+        "heightUnits": 7,
+        "skin": "#e0b494",
+        "hair": { "style": "dramatic-swoop", "color": "#1a1418" },
+        "outfit": {
+          "top": { "type": "tailcoat", "color": "#5b2a86" },
+          "bottom": { "type": "trousers", "color": "#1a1420" },
+          "shoes": "#0f0a12"
+        },
+        "face": { "eyes": "lined", "brows": "arched", "nose": "long", "facialHair": "goatee" }
+      }
+    },
+    "signature": { "color": "#b08ae0", "item": "marked deck", "appearsIn": ["adult"] },
+    "heldItems": ["cards", "cape", "wand"],
+    "expressions": ["neutral", "showman-grin", "panicked", "offended", "proud"],
+    "views": ["front", "threeQuarter", "side"],
+    "scale": 1.0,
+    "notes": "Voss's cousin. Bows like every trick was his idea. Cannot lie."
+  },
+  {
+    "id": "driver",
+    "name": "The Driver",
+    "role": "extra",
+    "ageVersions": {
+      "adult": {
+        "headRatio": 0.16,
+        "heightUnits": 6.8,
+        "skin": "#b98a66",
+        "hair": { "style": "short", "color": "#1f1a16" },
+        "outfit": {
+          "top": { "type": "jacket", "color": "#b23a2e" },
+          "bottom": { "type": "trousers", "color": "#2a2a30" },
+          "shoes": "#1a1a1e"
+        },
+        "face": { "eyes": "wide", "brows": "thick", "nose": "broad", "facialHair": "none" }
+      }
+    },
+    "signature": { "color": "#b23a2e", "item": "car keys", "appearsIn": ["adult"] },
+    "heldItems": ["car keys", "gloves"],
+    "expressions": ["neutral", "grin", "panicked", "determined"],
+    "views": ["front", "threeQuarter", "side"],
+    "scale": 1.0,
+    "notes": "New crew. Can't stop. The engine is always running."
+  },
+  {
+    "id": "waiter",
+    "name": "The Waiter",
+    "role": "extra",
+    "ageVersions": {
+      "adult": {
+        "headRatio": 0.16,
+        "heightUnits": 6.9,
+        "skin": "#d8ab84",
+        "hair": { "style": "neat-part", "color": "#2a201a" },
+        "outfit": {
+          "top": { "type": "vest", "color": "#2e3b4e" },
+          "bottom": { "type": "trousers", "color": "#232a34" },
+          "shoes": "#1a1a20"
+        },
+        "face": { "eyes": "flat", "brows": "thin", "nose": "straight", "expression": "polite-blank" }
+      }
+    },
+    "signature": { "color": "#2e3b4e", "item": "serving tray", "appearsIn": ["adult"] },
+    "heldItems": ["serving tray", "napkin", "pen"],
+    "expressions": ["neutral", "polite-blank", "knowing", "amused"],
+    "views": ["front", "threeQuarter", "side"],
+    "scale": 1.0,
+    "notes": "New crew. Hears everything through a wall. Quotes prices and confessions with the same face."
+  },
+  {
+    "id": "high-roller",
+    "name": "The High-Roller",
+    "role": "extra",
+    "ageVersions": {
+      "adult": {
+        "headRatio": 0.15,
+        "heightUnits": 7,
+        "skin": "#e8c4a0",
+        "hair": { "style": "slick-silver", "color": "#b8b0a4" },
+        "outfit": {
+          "top": { "type": "suit", "color": "#c9a227" },
+          "bottom": { "type": "trousers", "color": "#3a3020" },
+          "shoes": "#2a2014"
+        },
+        "face": { "eyes": "half-lidded", "brows": "thick", "nose": "shaded", "smile": "smug" }
+      }
+    },
+    "signature": { "color": "#c9a227", "item": "gold toothpick", "appearsIn": ["adult"] },
+    "heldItems": ["gold toothpick", "receipt", "cigar"],
+    "expressions": ["neutral", "smug", "laughing", "annoyed"],
+    "views": ["front", "threeQuarter", "side"],
+    "scale": 1.0,
+    "notes": "Tips in compliments. Laughs warmer than his eyes."
+  },
+  {
+    "id": "cop",
+    "name": "The Cop",
+    "role": "extra",
+    "ageVersions": {
+      "adult": {
+        "headRatio": 0.15,
+        "heightUnits": 7,
+        "skin": "#d9a87e",
+        "hair": { "style": "buzz", "color": "#2a2018" },
+        "outfit": {
+          "top": { "type": "uniform", "color": "#2f3f6b" },
+          "bottom": { "type": "trousers", "color": "#26324f" },
+          "shoes": "#14161c"
+        },
+        "face": { "eyes": "suspicious", "brows": "heavy", "nose": "broad", "facialHair": "moustache" }
+      }
+    },
+    "signature": { "color": "#2f3f6b", "item": "congratulations card", "appearsIn": ["adult"] },
+    "heldItems": ["badge", "congratulations card", "coffee"],
+    "expressions": ["neutral", "suspicious", "confused", "proud"],
+    "views": ["front", "threeQuarter", "side"],
+    "scale": 1.0,
+    "notes": "Arrests the magician, gets promoted, receives a blank card. Rhea's cousin."
+  },
+  {
+    "id": "security-guard",
+    "name": "The Guard",
+    "role": "extra",
+    "ageVersions": {
+      "adult": {
+        "headRatio": 0.16,
+        "heightUnits": 6.9,
+        "skin": "#c99a72",
+        "hair": { "style": "short", "color": "#3a2a20" },
+        "outfit": {
+          "top": { "type": "uniform", "color": "#3b4a5a" },
+          "bottom": { "type": "trousers", "color": "#2e3844" },
+          "shoes": "#1c1e22"
+        },
+        "face": { "eyes": "small", "brows": "heavy", "nose": "broad", "facialHair": "none" }
+      }
+    },
+    "signature": { "color": "#3b4a5a", "item": "coffee cup", "appearsIn": ["adult"] },
+    "heldItems": ["baton", "coffee cup", "radio"],
+    "expressions": ["neutral", "bored", "shocked", "sheepish", "apologetic"],
+    "views": ["front", "threeQuarter", "side"],
+    "scale": 1.0,
+    "notes": "Cracks the hero's wrist in the hook; later apologizes to his own shoes."
+  },
+  {
+    "id": "dealer",
+    "name": "The Dealer",
+    "role": "extra",
+    "ageVersions": {
+      "adult": {
+        "headRatio": 0.16,
+        "heightUnits": 6.9,
+        "skin": "#e2b28c",
+        "hair": { "style": "slick", "color": "#1f1814" },
+        "outfit": {
+          "top": { "type": "vest", "color": "#1f2a33" },
+          "bottom": { "type": "trousers", "color": "#161e24" },
+          "shoes": "#0f1216"
+        },
+        "face": { "eyes": "flat", "brows": "thin", "nose": "straight", "expression": "neutral" }
+      }
+    },
+    "signature": { "color": "#1f2a33", "item": "deck of cards", "appearsIn": ["adult"] },
+    "heldItems": ["deck of cards", "chip tray"],
+    "expressions": ["neutral", "annoyed", "impressed", "shocked"],
+    "views": ["front", "threeQuarter", "side"],
+    "scale": 1.0,
+    "notes": "Calls the toupee a dress-code violation, then deals anyway."
+  },
+  {
+    "id": "donors",
+    "name": "Charity Donors",
+    "role": "crowd",
+    "crowd": true,
+    "ageVersions": {
+      "adult": {
+        "headRatio": 0.15,
+        "heightUnits": 7,
+        "skin": "#d8ab84",
+        "hair": { "style": "varied", "color": "#3a2a20" },
+        "outfit": {
+          "top": { "type": "suit-or-dress", "color": "#6b5b4a" },
+          "bottom": { "type": "trousers-or-skirt", "color": "#2e2a26" },
+          "shoes": "#1e1a18"
+        },
+        "face": { "eyes": "varied", "brows": "varied", "nose": "varied" }
+      }
+    },
+    "signature": { "color": "#6b5b4a", "item": "charity badge", "appearsIn": ["adult"] },
+    "heldItems": ["charity badge", "champagne glass", "buffet plate"],
+    "expressions": ["neutral", "polite", "bored", "confused"],
+    "views": ["front", "threeQuarter"],
+    "scale": 1.0,
+    "notes": "Shared crowd entry. Badges read 'trusted'. One asks if the shrimp is comped."
+  },
+  {
+    "id": "grey-coats",
+    "name": "The Grey Coats",
+    "role": "crowd",
+    "crowd": true,
+    "ageVersions": {
+      "adult": {
+        "headRatio": 0.16,
+        "heightUnits": 7,
+        "skin": "#c99a78",
+        "hair": { "style": "cropped", "color": "#2a2420" },
+        "outfit": {
+          "top": { "type": "long-coat", "color": "#6e7378" },
+          "bottom": { "type": "trousers", "color": "#3a3d40" },
+          "shoes": "#1c1d20"
+        },
+        "face": { "eyes": "shadowed", "brows": "flat", "nose": "straight" }
+      }
+    },
+    "signature": { "color": "#6e7378", "item": "grey coat", "appearsIn": ["adult"] },
+    "heldItems": ["baton", "radio", "envelope"],
+    "expressions": ["neutral", "menacing", "blank"],
+    "views": ["front", "threeQuarter"],
+    "scale": 1.0,
+    "notes": "Shared crowd entry for Voss's enforcers. They arrive at closing and take people by the arms."
+  }
+]

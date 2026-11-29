@@ -1,0 +1,164 @@
+{
+  "title": "What If You Were Born as a Casino Heist Crew Member?",
+  "hero": "hero",
+  "villain": "voss",
+  "channelHandle": "@deeptellshitory",
+  "fps": 30,
+  "voSeconds": 581.856,
+  "totalFrames": 17501,
+  "timingLevel": "word",
+  "chapters": [
+    {
+      "name": "Hook",
+      "startSec": 0.1
+    },
+    {
+      "name": "Prologue: The Coat Check",
+      "startSec": 17.412
+    },
+    {
+      "name": "Chapter I: The Glasshouse",
+      "startSec": 64.437
+    },
+    {
+      "name": "Chapter II: House Rules",
+      "startSec": 129.2
+    },
+    {
+      "name": "Chapter III: The Service Door",
+      "startSec": 192.172
+    },
+    {
+      "name": "Mid-video pause",
+      "startSec": 254.197
+    },
+    {
+      "name": "Chapter IV: Four Aces",
+      "startSec": 265.234
+    },
+    {
+      "name": "Chapter V: The Count",
+      "startSec": 332.484
+    },
+    {
+      "name": "Chapter VI: The Quiet City",
+      "startSec": 392.74
+    },
+    {
+      "name": "Chapter VII: The Last Table",
+      "startSec": 453.94
+    },
+    {
+      "name": "Chapter VIII: End of the Line",
+      "startSec": 517.377
+    }
+  ],
+  "characters": [
+    "hero",
+    "mother",
+    "lila",
+    "benny",
+    "eli",
+    "voss",
+    "rhea",
+    "janitor",
+    "magician",
+    "driver",
+    "waiter",
+    "high-roller",
+    "cop",
+    "security-guard",
+    "dealer",
+    "donors",
+    "grey-coats"
+  ],
+  "locations": [
+    "nursery",
+    "glasshouse-exterior",
+    "casino-floor",
+    "coat-check",
+    "back-room",
+    "vault",
+    "service-corridor",
+    "bus-stop",
+    "laundromat",
+    "street",
+    "tournament-hall"
+  ],
+  "sheets": [
+    "CharacterSheet-hero",
+    "CharacterSheet-mother",
+    "CharacterSheet-lila",
+    "CharacterSheet-benny",
+    "CharacterSheet-eli",
+    "CharacterSheet-voss",
+    "CharacterSheet-rhea",
+    "CharacterSheet-janitor",
+    "CharacterSheet-magician",
+    "CharacterSheet-driver",
+    "CharacterSheet-waiter",
+    "CharacterSheet-high-roller",
+    "CharacterSheet-cop",
+    "CharacterSheet-security-guard",
+    "CharacterSheet-dealer",
+    "CharacterSheet-donors",
+    "CharacterSheet-grey-coats",
+    "EnvSheet-nursery",
+    "EnvSheet-glasshouse-exterior",
+    "EnvSheet-casino-floor",
+    "EnvSheet-coat-check",
+    "EnvSheet-back-room",
+    "EnvSheet-vault",
+    "EnvSheet-service-corridor",
+    "EnvSheet-bus-stop",
+    "EnvSheet-laundromat",
+    "EnvSheet-street",
+    "EnvSheet-tournament-hall"
+  ],
+  "plants": [
+    {
+      "plant": "Mom stitches a hidden pocket into your coat",
+      "payoff": "the hidden pocket holds the loaded chip, the ledger, and Mom's lucky coin"
+    },
+    {
+      "plant": "Lila counts the guards under her breath",
+      "payoff": "Lila counts the roulette clicks and calls the number before the ball lands"
+    },
+    {
+      "plant": "Eli: \"Nobody counts twice.\"",
+      "payoff": "Eli counts the ledger twice and sells the crew out"
+    },
+    {
+      "plant": "Voss: \"You can't beat the house.\"",
+      "payoff": "\"We didn't beat it. We bought it.\""
+    },
+    {
+      "plant": "The janitor leaves the service door unlatched at midnight",
+      "payoff": "the crew walks in through the same unlatched service door"
+    },
+    {
+      "plant": "Lila listens to the roulette clicks from the street",
+      "payoff": "Lila calls the winning number at the charity tournament"
+    },
+    {
+      "plant": "Mom's off-key hum",
+      "payoff": "the laundromat dryer hums the same note"
+    },
+    {
+      "plant": "The vault has a second door",
+      "payoff": "the vault is opened from the inside"
+    },
+    {
+      "plant": "\"Finally, a lucky coin. Well, chip.\"",
+      "payoff": "Mom's lucky coin is taped inside the hidden pocket"
+    },
+    {
+      "plant": "Lila's postcard reads \"Soon.\"",
+      "payoff": "Lila walks out of the Glasshouse carrying the ledger"
+    }
+  ],
+  "midPause": {
+    "startSec": 254.197,
+    "keep": true
+  }
+}

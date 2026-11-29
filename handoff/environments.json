@@ -1,0 +1,189 @@
+[
+  {
+    "id": "nursery",
+    "name": "The Nursery",
+    "timesOfDay": ["dusk-night"],
+    "layers": {
+      "far": "round window with a low moon and paper stars taped to the glass",
+      "mid": "crib with a mobile of tiny dice and a shelf of blocks",
+      "near": "soft rug, stacked blocks, a small coat hook",
+      "fg": "corner of a chibi baby blanket and a single lucky coin"
+    },
+    "palette": {
+      "day": ["#f6e7cf", "#e8c9a2", "#b98a66", "#6b4a3a"],
+      "dusk-night": ["#2a2438", "#3d3552", "#8a7aa8", "#f2d9a0"]
+    },
+    "props": ["crib", "dice mobile", "blocks", "lucky coin", "coat hook"],
+    "lights": ["moon glow", "warm nightlight", "star projections"]
+  },
+  {
+    "id": "glasshouse-exterior",
+    "name": "The Glasshouse Casino, Street",
+    "timesOfDay": ["dusk-night"],
+    "layers": {
+      "far": "rain clouds over a low city skyline",
+      "mid": "casino facade with a gold neon sign reading GLASSHOUSE",
+      "near": "wet sidewalk, velvet rope, doorman stand",
+      "fg": "puddle reflecting the gold sign"
+    },
+    "palette": {
+      "day": ["#d9e2e8", "#8a9aa8", "#3a4a55", "#1a222a"],
+      "dusk-night": ["#0e1a22", "#1f3540", "#d4af37", "#f2e6cf"]
+    },
+    "props": ["neon sign", "velvet rope", "doorman stand", "puddles"],
+    "lights": ["gold neon", "streetlamp", "puddle glints"]
+  },
+  {
+    "id": "casino-floor",
+    "name": "The Glasshouse Floor",
+    "timesOfDay": ["day", "dusk-night"],
+    "layers": {
+      "far": "smoky ceiling and three chandeliers",
+      "mid": "roulette and card tables, balcony rail above",
+      "near": "table seven in green felt",
+      "fg": "chips, cards, and a dealer's hands"
+    },
+    "palette": {
+      "day": ["#f2e6cf", "#c9b48a", "#0f3d2e", "#5c1a2b"],
+      "dusk-night": ["#0a1410", "#123326", "#d4af37", "#5c1a2b"]
+    },
+    "props": ["roulette wheel", "card shoe", "chip stacks", "ceiling cameras", "balcony"],
+    "lights": ["chandelier pools", "table lamps", "camera LEDs", "green felt bounce"]
+  },
+  {
+    "id": "coat-check",
+    "name": "The Coat Check",
+    "timesOfDay": ["day", "dusk-night"],
+    "layers": {
+      "far": "wall of numbered brass coat tickets",
+      "mid": "long counter and a rack of hanging coats",
+      "near": "mending basket, needle, and a small ledger",
+      "fg": "a coat lining opened to show the hidden pocket"
+    },
+    "palette": {
+      "day": ["#efe3cd", "#c9a227", "#8a5a44", "#3b3230"],
+      "dusk-night": ["#241a16", "#4a332a", "#c9a227", "#f2d9a0"]
+    },
+    "props": ["coats", "brass tickets", "ledger", "needle and thread", "mending basket"],
+    "lights": ["single warm bulb", "counter lamp", "doorway spill"]
+  },
+  {
+    "id": "back-room",
+    "name": "The Back Room",
+    "timesOfDay": ["dusk-night"],
+    "layers": {
+      "far": "bare concrete wall and filing cabinets",
+      "mid": "scarred table with a ledger and two chairs",
+      "near": "single hanging bulb",
+      "fg": "a grey coat sleeve and a closed door"
+    },
+    "palette": {
+      "day": ["#d8d2c6", "#8a857c", "#4a463f", "#2a2723"],
+      "dusk-night": ["#141312", "#2a2723", "#8a857c", "#e8d9b0"]
+    },
+    "props": ["ledger", "chairs", "filing cabinet", "ashtray", "single bulb"],
+    "lights": ["bare bulb", "door-crack light"]
+  },
+  {
+    "id": "vault",
+    "name": "The Vault",
+    "timesOfDay": ["day", "dusk-night"],
+    "layers": {
+      "far": "steel shelves stacked with banded cash",
+      "mid": "round vault door and a second interior door",
+      "near": "empty velvet trays and a briefcase",
+      "fg": "the second door standing open"
+    },
+    "palette": {
+      "day": ["#c9d0d6", "#7a848c", "#2e343a", "#14181c"],
+      "dusk-night": ["#0e1216", "#1c242a", "#7a848c", "#c9a227"]
+    },
+    "props": ["vault door", "second door", "cash stacks", "briefcase", "marked bills", "velvet trays"],
+    "lights": ["cold overhead", "emergency red", "gold spill from corridor"]
+  },
+  {
+    "id": "service-corridor",
+    "name": "The Service Corridor",
+    "timesOfDay": ["dusk-night"],
+    "layers": {
+      "far": "long tiled hallway with a green EXIT sign",
+      "mid": "staff door and a cleaning cart",
+      "near": "mop bucket and a wet floor sign",
+      "fg": "an unlatched door handle"
+    },
+    "palette": {
+      "day": ["#d9dcd6", "#9aa39a", "#4f5d4a", "#2a302a"],
+      "dusk-night": ["#0f1410", "#1f2a20", "#4f5d4a", "#7affa0"]
+    },
+    "props": ["mop bucket", "cleaning cart", "door wedge", "wet floor sign", "staff door"],
+    "lights": ["flickering fluorescent", "green exit glow"]
+  },
+  {
+    "id": "bus-stop",
+    "name": "The Bus Stop",
+    "timesOfDay": ["day", "dusk-night"],
+    "layers": {
+      "far": "empty street and shuttered shops",
+      "mid": "bus shelter with a route map",
+      "near": "bench and a trash can",
+      "fg": "a fake ID held in a hand"
+    },
+    "palette": {
+      "day": ["#dfe6ea", "#9aa8b2", "#4a5a66", "#2a343c"],
+      "dusk-night": ["#101820", "#1f2e3a", "#4a5a66", "#f2d9a0"]
+    },
+    "props": ["bench", "route map", "bus sign", "trash can", "fake ID"],
+    "lights": ["streetlamp", "bus headlights", "shelter panel glow"]
+  },
+  {
+    "id": "laundromat",
+    "name": "The Laundromat",
+    "timesOfDay": ["day", "dusk-night"],
+    "layers": {
+      "far": "rows of washers and dryers",
+      "mid": "folding table and a coin machine",
+      "near": "narrow stairs up to a small apartment",
+      "fg": "coins on top of a humming dryer"
+    },
+    "palette": {
+      "day": ["#eef0ea", "#b8c4bc", "#6b7a72", "#3a443e"],
+      "dusk-night": ["#0f1614", "#1f2a26", "#6b7a72", "#b8ffd0"]
+    },
+    "props": ["washers", "dryer", "coin machine", "folding table", "stairs"],
+    "lights": ["green fluorescent", "dryer drum glow", "stairwell bulb"]
+  },
+  {
+    "id": "street",
+    "name": "Street Outside the Glasshouse",
+    "timesOfDay": ["dusk-night"],
+    "layers": {
+      "far": "casino glow at the end of the block",
+      "mid": "wet street and parked cars",
+      "near": "street corner with a payphone",
+      "fg": "a window ledge where a girl listens"
+    },
+    "palette": {
+      "day": ["#d9e2e8", "#8a9aa8", "#3a4a55", "#1a222a"],
+      "dusk-night": ["#0c141a", "#1a2a34", "#3a4a55", "#d4af37"]
+    },
+    "props": ["streetlamp", "parked car", "payphone", "window ledge", "rain"],
+    "lights": ["neon spill", "headlights", "streetlamp cone"]
+  },
+  {
+    "id": "tournament-hall",
+    "name": "The Charity Tournament",
+    "timesOfDay": ["day", "dusk-night"],
+    "layers": {
+      "far": "banners and a bank of camera rigs",
+      "mid": "charity tables, donors, and press lights",
+      "near": "featured table with cards and chips",
+      "fg": "a charity badge worn upside down"
+    },
+    "palette": {
+      "day": ["#f2e6cf", "#d4af37", "#0f3d2e", "#5c1a2b"],
+      "dusk-night": ["#0a1410", "#123326", "#d4af37", "#f2e6cf"]
+    },
+    "props": ["banners", "cameras", "badges", "buffet table", "featured table", "press lights"],
+    "lights": ["press lights", "chandelier", "camera flash"]
+  }
+]
