@@ -1,4 +1,5 @@
 name: render
+
 on:
   workflow_dispatch:
     inputs:
@@ -6,7 +7,7 @@ on:
         description: align | sheets | preview | full
         type: choice
         options: [align, sheets, preview, full]
-        default: preview
+        default: sheets
       chunk_frames:
         description: frames per chunk (full mode)
         default: "1800"
@@ -34,13 +35,23 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
+      - name: Apply Stage B zip (if present)
+        run: |
+          shopt -s nullglob
+          for z in stage-b*.zip; do
+            echo "applying $z"
+            unzip -o -q "$z" -x ".github/*"
+          done
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: npm install --no-audit --no-fund
       - run: sudo apt-get update && sudo apt-get install -y $APT_LIBS
       - run: npx remotion browser ensure
       - run: bash scripts/render-sheets.sh
+      - name: Verify sheets (size, dimensions, brightness)
+        run: node scripts/check-sheets.mjs
       - uses: actions/upload-artifact@v4
+        if: always()
         with: { name: sheets, path: out/sheets, retention-days: 14 }
 
   preview:
@@ -49,13 +60,19 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
+      - name: Apply Stage B zip (if present)
+        run: |
+          shopt -s nullglob
+          for z in stage-b*.zip; do
+            echo "applying $z"
+            unzip -o -q "$z" -x ".github/*"
+          done
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: npm install --no-audit --no-fund
       - run: sudo apt-get update && sudo apt-get install -y $APT_LIBS
       - run: npx remotion browser ensure
-      - run: mkdir -p out
-      - run: npx remotion render Preview30s out/preview.mp4 --codec=h264 --concurrency=2
+      - run: npx remotion render Preview30s out/preview.mp4 --codec=h264 --crf=20 --concurrency=2
       - uses: actions/upload-artifact@v4
         with: { name: preview, path: out/preview.mp4, retention-days: 14 }
 
@@ -79,13 +96,19 @@ jobs:
         chunk: ${{ fromJSON(needs.plan.outputs.matrix) }}
     steps:
       - uses: actions/checkout@v4
+      - name: Apply Stage B zip (if present)
+        run: |
+          shopt -s nullglob
+          for z in stage-b*.zip; do
+            echo "applying $z"
+            unzip -o -q "$z" -x ".github/*"
+          done
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: npm install --no-audit --no-fund
       - run: sudo apt-get update && sudo apt-get install -y $APT_LIBS
       - run: npx remotion browser ensure
-      - run: mkdir -p out
-      - run: npx remotion render Main out/chunk-${{ matrix.chunk.i }}.mp4 --frames=${{ matrix.chunk.from }}-${{ matrix.chunk.to }} --codec=h264 --concurrency=2 --muted
+      - run: npx remotion render Main out/chunk-${{ matrix.chunk.i }}.mp4 --frames=${{ matrix.chunk.from }}-${{ matrix.chunk.to }} --codec=h264 --crf=18 --concurrency=2 --muted
       - uses: actions/upload-artifact@v4
         with:
           name: chunk-${{ matrix.chunk.i }}
