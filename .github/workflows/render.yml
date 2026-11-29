@@ -1,23 +1,53 @@
-name: unpack
+name: render
 on:
   workflow_dispatch:
-permissions:
-  contents: write
+    inputs:
+      mode:
+        description: align | sheets | preview | full
+        type: choice
+        options: [align, sheets, preview, full]
+        default: preview
+      chunk_frames:
+        description: frames per chunk (full mode)
+        default: "1800"
+
+env:
+  APT_LIBS: libnss3 libdbus-1-3 libatk1.0-0 libasound2t64 libxrandr2 libxkbcommon-dev libxfixes3 libxcomposite1 libxdamage1 libgbm-dev libatk-bridge2.0-0 libcups2
+
 jobs:
-  unpack:
+  align:
+    if: inputs.mode == 'align'
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
-      - name: Unpack project zip
-        run: |
-          Z=$(ls casino-heist-video*.zip | head -1)
-          mkdir /tmp/x
-          unzip -q "$Z" -d /tmp/x
-          rm -rf /tmp/x/casino-heist-video/.github
-          cp -a /tmp/x/casino-heist-video/. .
-          rm -f *.zip
-          git config user.name github-actions
-          git config user.email actions@github.com
-          git add -A
-          git commit -m "Unpack project"
-          git push
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install faster-whisper
+      - run: python scripts/align.py
+      - uses: actions/upload-artifact@v4
+        with: { name: words, path: handoff/words.json, retention-days: 14 }
+
+  sheets:
+    if: inputs.mode == 'sheets'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm install --no-audit --no-fund
+      - run: sudo apt-get update && sudo apt-get install -y $APT_LIBS
+      - run: npx remotion browser ensure
+      - run: bash scripts/render-sheets.sh
+      - uses: actions/upload-artifact@v4
+        with: { name: sheets, path: out/sheets, retention-days: 14 }
+
+  preview:
+    if: inputs.mode == 'preview'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
