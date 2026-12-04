@@ -10,7 +10,7 @@ on:
         default: sheets
       chunk_frames:
         description: frames per chunk (full mode)
-        default: "1800"
+        default: "900"
 
 env:
   APT_LIBS: libnss3 libdbus-1-3 libatk1.0-0 libasound2t64 libxrandr2 libxkbcommon-dev libxfixes3 libxcomposite1 libxdamage1 libgbm-dev libatk-bridge2.0-0 libcups2
@@ -145,7 +145,7 @@ jobs:
   render:
     needs: plan
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 180
     strategy:
       fail-fast: false
       matrix:
@@ -178,7 +178,7 @@ jobs:
       - run: npm install --no-audit --no-fund
       - run: sudo apt-get update && sudo apt-get install -y $APT_LIBS
       - run: npx remotion browser ensure
-      - run: npx remotion render Main out/chunk-${{ matrix.chunk.i }}.mp4 --frames=${{ matrix.chunk.from }}-${{ matrix.chunk.to }} --codec=h264 --crf=18 --concurrency=2 --muted
+      - run: npx remotion render Main out/chunk-${{ matrix.chunk.i }}.mp4 --frames=${{ matrix.chunk.from }}-${{ matrix.chunk.to }} --codec=h264 --crf=18 --concurrency=1 --timeout=120000 --muted
       - uses: actions/upload-artifact@v4
         with:
           name: chunk-${{ matrix.chunk.i }}
